@@ -22,7 +22,7 @@ function draw(){
   $('#cm').value=cm;$('#cmv').textContent=cm;
   $('#cm').setAttribute('aria-valuetext',T.aria(cm,l?size+' '+l:null));
   const gap=l?0:cm<band(size,near)[0]?band(size,near)[0]-cm:cm-band(size,near)[1];
-  $('#ans').innerHTML=l?`${size} <span>${l}</span>`:gap<=5?`${T.near} ${size} ${near}`:T.none(size);
+  $('#ans').innerHTML=l?`${size} <span>${l}</span>`:gap<=2?`${T.near} ${size} ${near}`:T.none(size);
   $('#why').innerHTML=T.why(size,cm,l,band(size,'Regular'),near,band(size,near),r).replace(/\d+-\d+/g,'<i>$&</i>');
   const o=S.filter(s=>pick(s,cm)).length;
   document.querySelectorAll('[name=sz]').forEach(i=>i.checked=i.value===size);
@@ -35,7 +35,7 @@ const near=e=>{const m=h.getScreenCTM();return Math.abs((e.clientX-m.e)/m.a-st.c
 h.addEventListener('pointerdown',e=>{if(!near(e))return;h.setPointerCapture(e.pointerId);if(st.fold)fold(false);at(e)});
 h.addEventListener('pointermove',e=>{if(h.hasPointerCapture(e.pointerId))at(e)});
 const v=$('.fig.v'),tag=v.querySelector('.me'),vy=e=>{const m=v.getScreenCTM();st.cm=Math.max(139,Math.min(172,Math.round((e.clientY-m.f)/m.d)));draw()};
-tag.addEventListener('pointerdown',e=>{tag.setPointerCapture(e.pointerId);if(st.fold)fold(false)});tag.addEventListener('pointermove',e=>{if(tag.hasPointerCapture(e.pointerId))vy(e)});
+tag.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});tag.addEventListener('pointerdown',e=>{tag.setPointerCapture(e.pointerId);if(st.fold)fold(false)});tag.addEventListener('pointermove',e=>{if(tag.hasPointerCapture(e.pointerId))vy(e)});
 const w=$('.unroll'),b=$('#fold');
 function fold(x){st.fold=x;w.classList.toggle('folded',x);b.textContent=x?T.open:T.fold;b.setAttribute('aria-pressed',x)}
 b.addEventListener('click',()=>fold(!st.fold));

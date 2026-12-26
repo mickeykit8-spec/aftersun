@@ -11,7 +11,7 @@ const SIZE_CHART = {
   torso: { XS: [145, 151], S: [148, 154], M: [151, 157], L: [154, 160], XL: [157, 163], XXL: [160, 166] },
   torso_long: { XS: [151, 157], S: [154, 160], M: [157, 163], L: [160, 166], XL: [163, 169], XXL: [166, 172] }
 };
-const TOLERANCE = {bust:2, waist:3, hip:2, torso:5};   // torso 5 only while the strap slider passes its sample test, else 3
+const TOLERANCE = {bust:2, waist:3, hip:2, torso:2};   // 2 cm: what the strap slider is credited with. Wider only if real fittings prove it
 const SAMPLED = [];   // versions tried on real people; every other one is flagged
 const LINE_OA_URL = "[";
 
@@ -50,7 +50,7 @@ function show(b,inch){
   const feel=q=>{const t=Object.keys(q.d).filter(k=>q.d[k]>0).map(k=>NAME[k]),l=Object.keys(q.d).filter(k=>q.d[k]<0).map(k=>NAME[k]);return [t.length?`น่าจะกระชับตรง${t.join('และ')}`:'',l.length?`น่าจะหลวมตรง${l.join('และ')}`:''].filter(Boolean).join(' ')};
   let h='',p='',head='';
   const no=['none','support','under'].includes(r.kind);
-  if(r.kind==='support'){h='อย่าเพิ่งซื้อ Ring Back นะ';p=`รอบอกกับรอบใต้อกของคุณต่างกัน ${u(r.gap)} Ring Back ไม่มีโครงและเปิดหลัง ออกแบบมาพยุงได้ดีที่สุดตอนต่างกัน ${rg([8,16])} ถ้าต่างเกิน ${u(18)} หรือน้อยกว่า ${u(4)} เราไม่ขายให้ เป็นข้อจำกัดของแพตเทิร์นเรา ไม่ใช่ที่ตัวคุณ`}
+  if(r.kind==='support'){h='อย่าเพิ่งซื้อ Ring Back นะ';p=`รอบอกกับรอบใต้อกของคุณต่างกัน ${u(r.gap)} Ring Back ไม่มีโครงและเปิดหลัง ออกแบบมาพยุงได้ดีที่สุดตอนต่างกัน ${rg([8,16])} ถ้าต่างเกิน ${u(18)} หรือน้อยกว่า ${u(4)} เราจะไม่รับออเดอร์ เพราะชุดน่าจะพยุงไม่พอดี เป็นข้อจำกัดของแพตเทิร์นเรา ไม่ใช่ที่ตัวคุณ`}
   else if(r.kind==='under'){h='อย่าเพิ่งซื้อ Ring Back นะ';p=`รอบใต้อก${r.ud>0?'เกิน':'น้อยกว่า'}ช่วงของ ${x.size} ${u(Math.abs(r.ud))} ขอบใต้อกน่าจะ${r.ud>0?'แน่น':'หลวม'}เกินไป เป็นข้อจำกัดของแพตเทิร์นเรา ไม่ใช่ที่ตัวคุณ`}
   else if(r.kind==='none'){h='อย่าเพิ่งซื้อ Ring Back นะ';p=`ไซซ์ที่ใกล้ที่สุดคือ ${plain(x)} แต่${off(x,true).join(' และ')} ซึ่งมากกว่าที่ชุดเผื่อไว้ ใส่แล้วน่าจะไม่สบาย เป็นข้อจำกัดของแพตเทิร์นเรา ไม่ใช่ที่ตัวคุณ`}
   else if(r.kind==='two'){const [s,l]=x.i<r.alt.i?[x,r.alt]:[r.alt,x];head=`<div class="pick"><div><span>ชอบกระชับ</span><div class="big u">${lab(s)}</div></div><div><span>ชอบสบาย</span><div class="big u">${lab(l)}</div></div></div>`;h='ตามตาราง ได้สองแบบ';p=r.tie?'ตัวเลขอยู่ตรงรอยต่อพอดี เลือกตามความชอบได้เลย':`ถ้าเป็นเรา จะเลือก ${plain(x)} เพราะตัวเลขรวมใกล้กว่า${x.worst?' '+off(x).join(' ')+' '+feel(x):''}`}
