@@ -1,0 +1,19 @@
+# VOLTESSA SWIM (โวลเทสซ่า)
+
+> Swimwear label in Bangkok, Thailand. Its one-piece swimsuits are planned in 6 sizes (XS to XXL), each in 3 torso lengths: Short, Regular and Long (18 fits). As of 26 December 2026 nothing is on sale, no money is taken and no finished sample exists.
+
+Torso loop: one line from the highest point of the shoulder, down the front over the bust, between the legs and up the back to the start.
+Torso loop in cm for size M: Short 145-151, Regular 151-157, Long 157-163. The torso ranges are estimates until 20 to 30 women are measured.
+
+## Pages
+- [Home](https://voltessa.pages.dev/): slide a tape to see which body length fits (Thai)
+- [How to measure torso length](https://voltessa.pages.dev/torso/): Thai guide in 5 steps
+- [Why a one-piece digs in or bags](https://voltessa.pages.dev/fix/): 5 signs, causes and fixes (Thai)
+- [Choosing a one-piece for a long torso](https://voltessa.pages.dev/long-torso/): Thai guide with a worked example
+- [Size chart and size check](https://voltessa.pages.dev/size/)
+- [Ring Back one-piece](https://voltessa.pages.dev/ring-back/): planned price THB 1,590 with delivery in Thailand
+- [English](https://voltessa.pages.dev/en/)
+
+## Data
+- [Size chart CSV](https://voltessa.pages.dev/size-chart.csv)
+- [Size chart JSON](https://voltessa.pages.dev/size-chart.json)
